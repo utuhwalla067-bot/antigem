@@ -979,6 +979,7 @@ class MainActivity : ComponentActivity() {
             ai.antigem.data.service.AntiGemService.start(this, fromForeground = true)
             ai.antigem.data.local.LocalServerManager.autoStartOnAppLaunch(this)
         }
+        runCatching { ai.antigem.data.transfer.StarkTransfer.onActivityResume(this) }
     }
 
     override fun onNewIntent(intent: Intent) {

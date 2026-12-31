@@ -74,12 +74,20 @@ class AntiGemApplication : Application(), coil.ImageLoaderFactory {
         }
     }
 
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        // one-time STARK AI settings transfer from a previous install, before any prefs/DataStore is read
+        runCatching { ai.antigem.data.transfer.StarkTransfer.restoreSync(base) }
+    }
+
     override fun onCreate() {
         super.onCreate()
         // a crash opens the crash screen (with the report) instead of the app just vanishing
         ai.antigem.crash.CrashHandler.install(this)
         // the crash screen's own process needs none of the startup below
         if (ai.antigem.crash.CrashHandler.isCrashProcess(this)) return
+        // restore the larger transferred files (skills, projects, chat database) off the main thread
+        Thread { runCatching { ai.antigem.data.transfer.StarkTransfer.restoreExtras(this) } }.start()
         // loads the saved server addresses, Remote mode and the SSH key into memory before anything connects
         ai.antigem.data.preferences.AuthPreferences(this)
         // where chat pictures that arrive as data are kept as files (its trim runs in the background)

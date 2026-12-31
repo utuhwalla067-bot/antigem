@@ -254,7 +254,7 @@ fun LanguageScreen(onOpenTexts: (String) -> Unit) {
         scope.launch {
             val json = withContext(Dispatchers.IO) { LanguageManager.export(info.id) }
             if (json == null) { toast(context, L.settings.language.couldNotSave); return@launch }
-            runCatching { clipboard(context).setPrimaryClip(ClipData.newPlainText("AntiGem language", json)) }
+            runCatching { clipboard(context).setPrimaryClip(ClipData.newPlainText("STARK AI language", json)) }
                 .onSuccess { toast(context, L.settings.language.copied) }
                 .onFailure { toast(context, L.settings.language.tooBigToCopy) }
         }

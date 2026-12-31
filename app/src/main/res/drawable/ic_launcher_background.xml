@@ -1,25 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- STARK AI icon background: deep arc-reactor navy, lit softly from the top -->
+<!-- STARK AI icon background: pure near-black, matching the outer edge of the STARK AI emblem artwork,
+     so the artwork's own dark border blends into the adaptive-icon background. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:pathData="M0,0h108v108h-108z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="radial"
-                android:centerX="54"
-                android:centerY="30"
-                android:gradientRadius="82"
-                android:startColor="#FF122A44"
-                android:endColor="#FF02050B" />
-        </aapt:attr>
-    </path>
-    <!-- faint reactor housing ring -->
     <path
-        android:pathData="M16.93,54a37.07,37.07 0,1 0,74.14,0a37.07,37.07 0,1 0,-74.14,0Z"
-        android:strokeColor="#331E3A5F"
-        android:strokeWidth="0.6" />
+        android:pathData="M0,0h108v108h-108z"
+        android:fillColor="#FF000000" />
 </vector>

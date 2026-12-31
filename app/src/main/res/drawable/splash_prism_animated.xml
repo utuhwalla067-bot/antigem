@@ -55,21 +55,21 @@
 
                 <!-- arc-reactor triangle (breathes) -->
                 <group android:name="tri_pulse" android:pivotX="54" android:pivotY="54">
-                    <path android:pathData="M-1013.8,-738.24L1121.8,-738.24L54,1431.8Z" android:fillColor="#FF06D2EE" android:fillAlpha="0.22" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
-                    <path android:pathData="M-1013.8,-738.24L1121.8,-738.24L54,1431.8Z" android:fillColor="#FF061426" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
-                    <path android:pathData="M-531.57,-304.23L639.57,-304.23L54,866.9Z">
+                    <path android:pathData="M41.13,44.45L66.86,44.45L54,70.6Z" android:fillColor="#FF06D2EE" android:fillAlpha="0.22" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
+                    <path android:pathData="M41.13,44.45L66.86,44.45L54,70.6Z" android:fillColor="#FF061426" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
+                    <path android:pathData="M46.95,49.68L61.05,49.68L54,63.79Z">
             <aapt:attr name="android:fillColor">
                 <gradient
                     android:type="linear"
-                    android:startX="54" android:startY="-359.34"
-                    android:endX="54" android:endY="915.12">
+                    android:startX="54" android:startY="49.02"
+                    android:endX="54" android:endY="64.38">
                     <item android:offset="0" android:color="#FFE6FFFF" />
                     <item android:offset="0.45" android:color="#FF22D3EE" />
                     <item android:offset="1" android:color="#FF1D4ED8" />
                 </gradient>
             </aapt:attr>
                     </path>
-                    <path android:pathData="M-152.67,-97.56L260.67,-97.56L54,315.78Z" android:fillColor="#F0FFFFFF" />
+                    <path android:pathData="M51.51,52.17L56.49,52.17L54,57.15Z" android:fillColor="#F0FFFFFF" />
                 </group>
 
                 <!-- side energy lines -->

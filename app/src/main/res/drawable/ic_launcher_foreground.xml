@@ -46,21 +46,21 @@
     <path android:pathData="M70.76,55.76A16.85,16.85 0,0 1 68.59,62.42 M64.6,67.09A16.85,16.85 0,0 1 58.36,70.27 M52.24,70.76A16.85,16.85 0,0 1 45.58,68.59 M40.91,64.6A16.85,16.85 0,0 1 37.73,58.36 M37.24,52.24A16.85,16.85 0,0 1 39.41,45.58 M43.4,40.91A16.85,16.85 0,0 1 49.64,37.73 M55.76,37.24A16.85,16.85 0,0 1 62.42,39.41 M67.09,43.4A16.85,16.85 0,0 1 70.27,49.64" android:strokeColor="#B367E8F9" android:strokeWidth="0.65" android:strokeLineCap="round" />
 
     <!-- arc-reactor triangle -->
-    <path android:pathData="M-1013.8,-738.24L1121.8,-738.24L54,1431.8Z" android:fillColor="#FF06D2EE" android:fillAlpha="0.22" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
-    <path android:pathData="M-1013.8,-738.24L1121.8,-738.24L54,1431.8Z" android:fillColor="#FF061426" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
-    <path android:pathData="M-531.57,-304.23L639.57,-304.23L54,866.9Z">
+    <path android:pathData="M41.13,44.45L66.86,44.45L54,70.6Z" android:fillColor="#FF06D2EE" android:fillAlpha="0.22" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
+    <path android:pathData="M41.13,44.45L66.86,44.45L54,70.6Z" android:fillColor="#FF061426" android:strokeColor="#FF7DF5FF" android:strokeWidth="2.1" android:strokeLineJoin="round" />
+    <path android:pathData="M46.95,49.68L61.05,49.68L54,63.79Z">
             <aapt:attr name="android:fillColor">
                 <gradient
                     android:type="linear"
-                    android:startX="54" android:startY="-359.34"
-                    android:endX="54" android:endY="915.12">
+                    android:startX="54" android:startY="49.02"
+                    android:endX="54" android:endY="64.38">
                     <item android:offset="0" android:color="#FFE6FFFF" />
                     <item android:offset="0.45" android:color="#FF22D3EE" />
                     <item android:offset="1" android:color="#FF1D4ED8" />
                 </gradient>
             </aapt:attr>
     </path>
-    <path android:pathData="M-152.67,-97.56L260.67,-97.56L54,315.78Z" android:fillColor="#F0FFFFFF" />
+    <path android:pathData="M51.51,52.17L56.49,52.17L54,57.15Z" android:fillColor="#F0FFFFFF" />
 
     <!-- side energy lines -->
     <path android:pathData="M12.5,54L4.2,54 M95.5,54L103.8,54" android:strokeColor="#99FF3B52" android:strokeWidth="0.7" android:strokeLineCap="round" />

@@ -12,7 +12,10 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
     MOCHI("mochi", "🐱", "🥛", "😽"),
     CINDER("cinder", "🐉", "🌶️", "🔥"),
     MIST("mist", "👻", "🍬", "🌫️"),
-    LOTL("lotl", "🦎", "🦐", "🫧");
+    LOTL("lotl", "🦎", "🦐", "🫧"),
+    JARVIS("jarvis", "💠", "🔋", "⚡"),
+    EDITH("edith", "👓", "🧁", "🔍"),
+    ULTRON("ultron", "😈", "🔌", "💥");
 
     val displayName: String get() = when (this) {
         GEMMY -> L.pets.gemmy.name
@@ -23,6 +26,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
         CINDER -> L.pets.cinder.name
         MIST -> L.pets.mist.name
         LOTL -> L.pets.lotl.name
+        JARVIS -> L.pets.jarvis.name
+        EDITH -> L.pets.edith.name
+        ULTRON -> L.pets.ultron.name
     }
 
     /** A few words under the name in the pet grid. */
@@ -35,6 +41,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
         CINDER -> L.pets.cinder.tag
         MIST -> L.pets.mist.tag
         LOTL -> L.pets.lotl.tag
+        JARVIS -> L.pets.jarvis.tag
+        EDITH -> L.pets.edith.tag
+        ULTRON -> L.pets.ultron.tag
     }
 
     /** What it is and does (the pet's own settings page). */
@@ -47,6 +56,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
         CINDER -> L.pets.cinder.about
         MIST -> L.pets.mist.about
         LOTL -> L.pets.lotl.about
+        JARVIS -> L.pets.jarvis.about
+        EDITH -> L.pets.edith.about
+        ULTRON -> L.pets.ultron.about
     }
 
     /** The color sets (palette index = position); each pet's art has the same count. */
@@ -59,6 +71,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
         CINDER -> listOf(L.pets.looks.ember, L.pets.looks.jade, L.pets.looks.sapphire, L.pets.looks.amethyst)
         MIST -> listOf(L.pets.looks.classic, L.pets.looks.mint, L.pets.looks.lilac, L.pets.looks.pumpkin)
         LOTL -> listOf(L.pets.looks.pink, L.pets.looks.wild, L.pets.looks.gold, L.pets.looks.blue)
+        JARVIS -> listOf(L.pets.looks.classic, L.pets.looks.mark, L.pets.looks.crimson, L.pets.looks.stealth)
+        EDITH -> listOf(L.pets.looks.classic, L.pets.looks.blossom, L.pets.looks.gold, L.pets.looks.midnight)
+        ULTRON -> listOf(L.pets.looks.classic, L.pets.looks.iron, L.pets.looks.shadow, L.pets.looks.steel)
     }
 
     /** The pet's one extra choice (tail count, axe, bell), or null. */
@@ -90,6 +105,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
         CINDER -> L.pets.cinder.special
         MIST -> L.pets.mist.special
         LOTL -> L.pets.lotl.special
+        JARVIS -> L.pets.jarvis.special
+        EDITH -> L.pets.edith.special
+        ULTRON -> L.pets.ultron.special
     }
 
     companion object {
@@ -240,6 +258,9 @@ internal fun createPetArt(kind: PetKind, look: PetLook, d: Float): PetArt {
         PetKind.CINDER -> CinderArt(d, p)
         PetKind.MIST -> MistArt(d, p)
         PetKind.LOTL -> LotlArt(d, p)
+        PetKind.JARVIS -> JarvisArt(d, p)
+        PetKind.EDITH -> EdithArt(d, p)
+        PetKind.ULTRON -> UltronArt(d, p)
     }
 }
 
@@ -257,6 +278,9 @@ internal class PetLines(private val kind: PetKind, private val petName: String, 
         PetKind.CINDER -> listOf("Hi! 👋", L.pets.cinder.hello).random()
         PetKind.MIST -> listOf("Hi! 👋", L.pets.mist.hello).random()
         PetKind.LOTL -> listOf("Hi! 👋", L.pets.lotl.hello).random()
+        PetKind.JARVIS -> listOf("Hi! 👋", L.pets.jarvis.hello).random()
+        PetKind.EDITH -> listOf("Hi! 👋", L.pets.edith.hello).random()
+        PetKind.ULTRON -> listOf("Hi! 👋", L.pets.ultron.hello).random()
     }
 
     fun tap(): String = (
@@ -273,6 +297,9 @@ internal class PetLines(private val kind: PetKind, private val petName: String, 
             PetKind.CINDER -> listOf(L.pets.cinder.tap1, L.pets.cinder.tap2, L.pets.cinder.tap3, L.pets.cinder.tap4, L.pets.cinder.tap5)
             PetKind.MIST -> listOf(L.pets.mist.tap1, L.pets.mist.tap2, L.pets.mist.tap3, L.pets.mist.tap4, L.pets.mist.tap5)
             PetKind.LOTL -> listOf(L.pets.lotl.tap1, L.pets.lotl.tap2, L.pets.lotl.tap3, L.pets.lotl.tap4, L.pets.lotl.tap5)
+            PetKind.JARVIS -> listOf(L.pets.jarvis.tap1, L.pets.jarvis.tap2, L.pets.jarvis.tap3, L.pets.jarvis.tap4, L.pets.jarvis.tap5)
+            PetKind.EDITH -> listOf(L.pets.edith.tap1, L.pets.edith.tap2, L.pets.edith.tap3, L.pets.edith.tap4, L.pets.edith.tap5)
+            PetKind.ULTRON -> listOf(L.pets.ultron.tap1, L.pets.ultron.tap2, L.pets.ultron.tap3, L.pets.ultron.tap4, L.pets.ultron.tap5)
         } + name()
         ).random()
 
@@ -285,6 +312,9 @@ internal class PetLines(private val kind: PetKind, private val petName: String, 
         PetKind.CINDER -> L.pets.cinder.specialLine
         PetKind.MIST -> L.pets.mist.specialLine
         PetKind.LOTL -> L.pets.lotl.specialLine
+        PetKind.JARVIS -> L.pets.jarvis.specialLine
+        PetKind.EDITH -> L.pets.edith.specialLine
+        PetKind.ULTRON -> L.pets.ultron.specialLine
     }
 
     /** The second half of a two-part move (the ghost coming back, the bubble popping). */
@@ -305,6 +335,9 @@ internal class PetLines(private val kind: PetKind, private val petName: String, 
             PetKind.CINDER -> L.pets.cinder.eat
             PetKind.MIST -> L.pets.mist.eat
             PetKind.LOTL -> L.pets.lotl.eat
+            PetKind.JARVIS -> L.pets.jarvis.eat
+            PetKind.EDITH -> L.pets.edith.eat
+            PetKind.ULTRON -> L.pets.ultron.eat
         }
     ).random()
 
@@ -319,6 +352,9 @@ internal class PetLines(private val kind: PetKind, private val petName: String, 
             PetKind.CINDER -> L.pets.cinder.work
             PetKind.MIST -> L.pets.mist.work
             PetKind.LOTL -> L.pets.lotl.work
+            PetKind.JARVIS -> L.pets.jarvis.work
+            PetKind.EDITH -> L.pets.edith.work
+            PetKind.ULTRON -> L.pets.ultron.work
         }
     ).random()
 

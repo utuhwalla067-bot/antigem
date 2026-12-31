@@ -308,8 +308,10 @@ object ThemeTokens {
 
 /** The themes that come with the app. */
 object BuiltInThemes {
-    const val LIGHT_DEFAULT = "antigem_light"
-    const val DARK_DEFAULT = "discord"
+    const val LIGHT_DEFAULT = "stark_light"
+    const val DARK_DEFAULT = "stark"
+    /** The original STARK AI / AntiGem light look (no longer the default; the id stays so a saved choice still finds it). */
+    private const val ANTIGEM_LIGHT = "antigem_light"
     /** The original AntiGem dark look (no longer the default; the id stays so a saved choice still finds it). */
     private const val ANTIGEM_DARK = "antigem_dark"
 
@@ -321,7 +323,7 @@ object BuiltInThemes {
 
     /** The original AntiGem look, exactly as before themes existed (other Material slots stay at Material's defaults). */
     private fun antigem(dark: Boolean) = AppTheme(
-        id = if (dark) ANTIGEM_DARK else LIGHT_DEFAULT,
+        id = if (dark) ANTIGEM_DARK else ANTIGEM_LIGHT,
         name = if (dark) L.theme.appTheme.amberNight else L.theme.appTheme.porcelain,
         dark = dark, builtIn = true,
         about = if (dark) L.theme.appTheme.antigemsOriginalWarmDarkLookWith else L.theme.appTheme.antigemsOriginalCleanLightLookWith,
@@ -358,6 +360,53 @@ object BuiltInThemes {
                 0xFF7F7F7F, 0xFFFF0000, 0xFF00FF00, 0xFFFFFF00, 0xFF5C5CFF, 0xFFFF00FF, 0xFF00FFFF, 0xFFFFFFFF).forEachIndexed { i, v -> put("ansi_$i", v) }
         }
     )
+
+    /**
+     * STARK AI's own look: deep navy-black panels, crimson red primary and arc-reactor cyan / electric blue accents,
+     * with a crisp light counterpart. Both are the defaults for their side (first in each list, recommended).
+     */
+    private fun stark(dark: Boolean): AppTheme {
+        if (!dark) {
+            return seeded(
+                "stark_light", L.theme.appTheme.starkLight, L.theme.appTheme.starkLightAbout, false,
+                0xFFF4F7FB, 0xFFF4F7FB, 0xFFFFFFFF, 0xFFE4ECF5, 0xFF0B1424, 0xFF56687F,
+                0xFFD1122B, 0xFF9B0E22, 0xFF0E7490, 0xFF15803D, 0xFFB45309, 0xFFDC2626, 0xFF0369A1,
+                0xFF0B1220, listOf(0xFFC792EA, 0xFF7DD3FC, 0xFFA5E8B5, 0xFFFBBF24, 0xFF6B7F99, 0xFF60A5FA, 0xFFF472B6, 0xFFC7D2E0)
+            )
+        }
+        val m = mutableMapOf(
+            "background" to 0xFF050A12, "surface" to 0xFF070D18, "card" to 0xFF0B1424, "surface_variant" to 0xFF101C30,
+            "on_background" to 0xFFEAF2FF, "on_surface" to 0xFFEAF2FF, "on_surface_variant" to 0xFF8EA3BF, "text_secondary" to 0xFF8EA3BF,
+            "primary" to 0xFFE11D2E, "on_primary" to 0xFFFFFFFF, "primary_container" to 0xFF3A1018, "on_primary_container" to 0xFFFFC9D0,
+            "secondary" to 0xFFA3121F, "on_secondary" to 0xFFFFFFFF, "secondary_container" to 0xFF2B0F14, "on_secondary_container" to 0xFFFFB3BD,
+            "tertiary" to 0xFF22D3EE, "on_tertiary" to 0xFF04202A, "tertiary_container" to 0xFF0B3442, "on_tertiary_container" to 0xFFB6F3FF,
+            "accent_alt" to 0xFF38BDF8, "inverse_primary" to 0xFF38BDF8,
+            "success" to 0xFF22C55E, "warning" to 0xFFF59E0B, "danger" to 0xFFFF4D5E, "info" to 0xFF38BDF8,
+            "surface_container_lowest" to 0xFF03070D, "surface_container_low" to 0xFF060C16, "surface_container" to 0xFF0B1424,
+            "surface_container_high" to 0xFF101C30, "surface_container_highest" to 0xFF16243C,
+            "outline" to 0xFF28405F, "outline_variant" to 0xFF162740, "border" to 0xFF1B2D47, "fill" to 0xFF132138,
+            "user_bubble" to 0xFF13233C, "thinking_bg" to 0xFF091322,
+            "warning_container" to 0xFF3A2A10, "success_container" to 0xFF0E2E22, "danger_container" to 0xFF3A121C, "info_container" to 0xFF0E2A42,
+            "inverse_surface" to 0xFFEAF2FF, "inverse_on_surface" to 0xFF050A12,
+            "accent_indigo" to 0xFF3B82F6, "accent_teal" to 0xFF22D3EE, "accent_pink" to 0xFFE11D2E,
+            "code_bg" to 0xFF060C16, "code_text" to 0xFFDCE8F7,
+            "syntax_keyword" to 0xFFFF4D6A, "syntax_type" to 0xFF38BDF8, "syntax_string" to 0xFF5EEAD4, "syntax_number" to 0xFFFBBF24,
+            "syntax_comment" to 0xFF5B6E8A, "syntax_function" to 0xFF60A5FA, "syntax_annotation" to 0xFFF472B6, "syntax_punctuation" to 0xFFA9BCD6,
+            "syntax_control" to 0xFFFF4D6A, "syntax_tag" to 0xFFFB7185, "syntax_attribute" to 0xFFFBBF24,
+            "editor_bg" to 0xFF060C16, "editor_panel" to 0xFF0A1322, "editor_text" to 0xFFDCE8F7, "editor_muted" to 0xFF6F84A0,
+            "editor_border" to 0xFF1B2D47, "editor_selection" to 0xFF243F6B, "editor_line" to 0xFF0F1B2E,
+            "editor_added_bg" to 0xFF0E2E22, "editor_added_text" to 0xFF8EF0B8, "editor_removed_bg" to 0xFF3A121C, "editor_removed_text" to 0xFFFFA3AD,
+            "editor_info_bg" to 0xFF0E2740, "editor_info_text" to 0xFF8BD0FF,
+            "terminal_bg" to 0xFF03070D, "terminal_fg" to 0xFFDCE8F7, "terminal_cursor" to 0xFF22D3EE
+        )
+        listOf(0xFF132138, 0xFFFF4D5E, 0xFF22C55E, 0xFFFBBF24, 0xFF38BDF8, 0xFFF472B6, 0xFF22D3EE, 0xFFB6C6DA,
+            0xFF4A5E7A, 0xFFFF7A88, 0xFF6EE7A0, 0xFFFDE68A, 0xFF7DD3FC, 0xFFF9A8D4, 0xFF67E8F9, 0xFFF4F8FF).forEachIndexed { i, v -> m["ansi_$i"] = v }
+        ThemeTokens.derive(m, m.keys.toSet(), true)
+        return AppTheme(
+            id = "stark", name = L.theme.appTheme.starkAi, dark = true, builtIn = true,
+            about = L.theme.appTheme.starkDarkAbout, colors = m
+        )
+    }
 
     /** Every color set by hand (first made as a custom theme in the app, then exported). The default dark theme before Discord. */
     private fun midnightAurora() = AppTheme(
@@ -441,6 +490,7 @@ object BuiltInThemes {
     val all: List<AppTheme> by lazy {
         listOf(
             // light, best first: the first is the default and the first RECOMMENDED_COUNT are marked as recommended
+            stark(false),
             antigem(false),
             seeded("lavender", L.theme.appTheme.lavender, L.theme.appTheme.softLilacWithAVioletAccent, false,
                 0xFFF8F6FD, 0xFFF8F6FD, 0xFFFFFFFF, 0xFFECE7F8, 0xFF241B3A, 0xFF655B7F,
@@ -471,6 +521,7 @@ object BuiltInThemes {
                 0xFF268BD2, 0xFF2AA198, 0xFF6C71C4, 0xFF859900, 0xFFB58900, 0xFFDC322F, 0xFF268BD2,
                 0xFF002B36, listOf(0xFF859900, 0xFFB58900, 0xFF2AA198, 0xFFD33682, 0xFF657B83, 0xFF268BD2, 0xFFCB4B16, 0xFF93A1A1)),
             // dark: the same
+            stark(true),
             discord(),
             seeded("obsidian", L.theme.appTheme.obsidian, L.theme.appTheme.refinedDeepBlackWithLayeredSurfaces, true,
                 0xFF0D0E12, 0xFF0D0E12, 0xFF16181D, 0xFF1F2229, 0xFFECEDF0, 0xFF9297A3,

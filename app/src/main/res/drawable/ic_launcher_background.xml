@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- AntiGem "Prism" icon background: graphite, lit softly from the top -->
+<!-- STARK AI icon background: deep arc-reactor navy, lit softly from the top -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
@@ -12,9 +12,14 @@
                 android:type="radial"
                 android:centerX="54"
                 android:centerY="30"
-                android:gradientRadius="80"
-                android:startColor="#FF252832"
-                android:endColor="#FF07080B" />
+                android:gradientRadius="82"
+                android:startColor="#FF122A44"
+                android:endColor="#FF02050B" />
         </aapt:attr>
     </path>
+    <!-- faint reactor housing ring -->
+    <path
+        android:pathData="M16.93,54a37.07,37.07 0,1 0,74.14,0a37.07,37.07 0,1 0,-74.14,0Z"
+        android:strokeColor="#331E3A5F"
+        android:strokeWidth="0.6" />
 </vector>
